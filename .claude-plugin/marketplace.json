@@ -1,17 +1,17 @@
 {
   "name": "AslanovRustam",
   "owner": {
-    "name": "Clickable"
+    "name": "Aslanov Rustam"
   },
   "metadata": {
-    "description": "Claude Code plugins by the Clickable team"
+    "description": "Claude Code plugins by Aslanov Rustam"
   },
   "plugins": [
     {
       "name": "seo-playbook",
       "source": "./",
       "description": "Practical SEO playbook for any website: technical SEO, site-type checklists, agency audits, LLM content at scale, safe rollout.",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "category": "seo",
       "keywords": ["seo", "technical-seo", "landing-page", "e-commerce", "nextjs"]
     }
