@@ -1,0 +1,23 @@
+{
+  "name": "seo-playbook",
+  "version": "2.0.0",
+  "description": "Practical SEO playbook for any website: landing pages, corporate and local business sites, blogs, SaaS, catalogs and marketplaces. Technical SEO, site-type checklists, agency audits and briefs, LLM content at scale, safe rollout. Built from real production projects.",
+  "author": {
+    "name": "Clickable"
+  },
+  "homepage": "https://github.com/AslanovRustam/seo-playbook",
+  "repository": "https://github.com/AslanovRustam/seo-playbook",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "technical-seo",
+    "landing-page",
+    "e-commerce",
+    "local-seo",
+    "hreflang",
+    "json-ld",
+    "sitemap",
+    "nextjs",
+    "llm-content"
+  ]
+}

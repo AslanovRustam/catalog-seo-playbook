@@ -1,0 +1,19 @@
+{
+  "name": "clickable",
+  "owner": {
+    "name": "Clickable"
+  },
+  "metadata": {
+    "description": "Claude Code plugins by the Clickable team"
+  },
+  "plugins": [
+    {
+      "name": "seo-playbook",
+      "source": "./",
+      "description": "Practical SEO playbook for any website: technical SEO, site-type checklists, agency audits, LLM content at scale, safe rollout.",
+      "version": "2.0.0",
+      "category": "seo",
+      "keywords": ["seo", "technical-seo", "landing-page", "e-commerce", "nextjs"]
+    }
+  ]
+}
