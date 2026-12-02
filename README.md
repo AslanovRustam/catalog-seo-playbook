@@ -42,14 +42,14 @@ In Claude Code:
 
 ```
 /plugin marketplace add AslanovRustam/seo-playbook
-/plugin install seo-playbook@clickable
+/plugin install seo-playbook@AslanovRustam
 ```
 
 Or from a terminal:
 
 ```bash
 claude plugin marketplace add AslanovRustam/seo-playbook
-claude plugin install seo-playbook@clickable
+claude plugin install seo-playbook@AslanovRustam
 ```
 
 Start a new session. Check with `/plugin` → Installed, or `claude plugin list`.
@@ -62,12 +62,12 @@ and trusts the folder is offered the marketplace and the plugin:
 ```json
 {
   "extraKnownMarketplaces": {
-    "clickable": {
+    "AslanovRustam": {
       "source": { "source": "github", "repo": "AslanovRustam/seo-playbook" }
     }
   },
   "enabledPlugins": {
-    "seo-playbook@clickable": true
+    "seo-playbook@AslanovRustam": true
   }
 }
 ```
@@ -93,16 +93,16 @@ The skill is written in English; requests in any language work.
 ## Update
 
 ```
-/plugin marketplace update clickable
+/plugin marketplace update AslanovRustam
 ```
 
-Then `/plugin` → update `seo-playbook`, or `claude plugin update seo-playbook@clickable`.
+Then `/plugin` → update `seo-playbook`, or `claude plugin update seo-playbook@AslanovRustam`.
 
 ## Layout
 
 ```
 .claude-plugin/
-  marketplace.json          # marketplace "clickable"
+  marketplace.json          # marketplace "AslanovRustam"
   plugin.json               # plugin "seo-playbook", version
 skills/seo-playbook/
   SKILL.md                  # entry point: principles, workflow, defaults, red flags, common mistakes
