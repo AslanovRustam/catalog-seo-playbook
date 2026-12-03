@@ -55,8 +55,8 @@ from the owner's description: "just a landing page" often has 40 indexed service
 ### Structured data
 - `Organization` (or a `LocalBusiness` subtype, §4) + `WebSite` on `/`. Product/Service markup
   only if one product or service is really sold on the page.
-- FAQ rich results: only well-known authoritative government/health sites since Aug 2023 — a
-  private clinic or business should not expect them; keep the FAQ as visible HTML anyway.
+- FAQ rich results no longer appear in Google Search for any site (since May 7, 2026); keep the
+  FAQ as visible HTML for users and answer engines, `FAQPage` markup is optional.
 
 ### Paid traffic (Google Ads) alongside SEO
 - `noindex` on campaign variants does not affect Ads: AdsBot checks landing pages regardless of
@@ -109,7 +109,7 @@ from the owner's description: "just a landing page" often has 40 indexed service
 - `Organization` on home/about: `@id`, `name`, `url`, `logo` (crawlable, at least 112×112 px),
   `sameAs` (official profiles), contact points. Other pages reference the same `@id`.
 - `Service` on service pages (no rich result, helps understanding); `Person` on team pages;
-  `BreadcrumbList` below home (not shown in mobile results since early 2025, still useful).
+  `BreadcrumbList` below home (desktop results only since Jan 2025, still useful).
 - No `Review`/`AggregateRating` about your own company on your own site (self-serving, §4).
 
 ### Content
@@ -205,8 +205,8 @@ from the owner's description: "just a landing page" often has 40 indexed service
 - `Article` / `BlogPosting` / `NewsArticle`: `headline`, `image`, `datePublished`,
   `dateModified`, `author` as `Person` with `name` and `url` to the author page (one entry per
   author), publisher as the Organization `@id`.
-- `BreadcrumbList`; `VideoObject` for real embedded videos; `Recipe` for recipes. HowTo rich
-  results are gone; FAQ rich results only for government/health sites.
+- `BreadcrumbList`; `VideoObject` for real embedded videos; `Recipe` for recipes. HowTo and FAQ
+  rich results are gone (FAQ since May 7, 2026).
 
 ### Content
 - Freshness: change `dateModified` only on a substantive update, and show it. Bumping the date or

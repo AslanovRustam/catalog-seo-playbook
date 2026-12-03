@@ -1,7 +1,7 @@
 {
   "name": "seo-playbook",
-  "version": "2.1.0",
-  "description": "Practical SEO playbook for any website: landing pages, corporate and local business sites, blogs, SaaS, catalogs and marketplaces. Technical SEO, site-type checklists, agency audits and briefs, LLM content at scale, safe rollout. Built from real production projects.",
+  "version": "2.2.0",
+  "description": "Practical SEO playbook for any website: landing pages, corporate and local business sites, blogs, SaaS, catalogs and marketplaces. Technical SEO, PageSpeed and Core Web Vitals, Search Console data analysis, AI search (AI Overviews, ChatGPT, Perplexity), site-type checklists, audit report template, agency audits and briefs, LLM content at scale, safe rollout. Free tools only. Built from real production projects.",
   "author": {
     "name": "Aslanov Rustam"
   },
@@ -18,6 +18,10 @@
     "json-ld",
     "sitemap",
     "nextjs",
+    "core-web-vitals",
+    "pagespeed",
+    "search-console",
+    "ai-search",
     "llm-content"
   ]
 }

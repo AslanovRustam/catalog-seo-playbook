@@ -13,6 +13,10 @@ examples use Next.js App Router; the rules are framework-agnostic.
 
 Claude loads the skill automatically when a task is about SEO. You can also call it explicitly.
 
+**Free and out of the box.** Everything runs on free sources: curl, your code and database, Google
+Search Console (UI export or API), PageSpeed Insights / CrUX, Rich Results Test, Bing Webmaster Tools.
+No paid APIs, crawlers or data connectors.
+
 ## What it covers
 
 | Area | What Claude gets |
@@ -23,6 +27,9 @@ Claude loads the skill automatically when a task is about SEO. You can also call
 | **Agencies and content** | Reading private Google Docs/Sheets, verifying an audit item by item, settling typical disagreements, importing a meta-tag sheet into code, writing page texts from a brief (with subagents) and checking them by script, honest wording |
 | **LLM content at scale** | When generated content is safe and when it is spam, a DB-driven queue, a style contract, validators (sales phrases, invented facts, language quality, dictionary gate), model choice and cost, review, nightly runs |
 | **Speed (PageSpeed / Core Web Vitals)** | Getting field and lab data (PSI API, CrUX API, Search Console, Lighthouse, RUM with `web-vitals`), triage by template, LCP subparts, INP phases, CLS causes, third-party scripts and bundle size, a Lighthouse finding → fix table, and a ranked recommendations report with evidence per fix |
+| **Search Console data** | Free export or API pull, data caveats (anonymized queries, the 2025–26 impressions anomaly), recipes for pages close to the top, CTR gaps, cannibalization, content decay, traffic-drop diagnosis, brand vs non-brand |
+| **AI search** | AI Overviews / AI Mode, ChatGPT, Claude, Perplexity, Copilot: search vs training bots and what blocking each does, Search generative AI setting, llms.txt position, evidence levels for "GEO" advice, free ways to measure AI visibility |
+| **Audit reports** | A report template: coverage and limits first, top 5 findings with evidence, owner decisions, facts to confirm, no invented overall score |
 | **Safe rollout** | Order for bulk changes, migrations and redesigns (jobs off → backup → deploy → dry-run → apply → verify → jobs on), post-rollout checks, environment pitfalls |
 | **Template** | A style contract for generated texts, to fill in per project |
 
@@ -35,6 +42,8 @@ Example prompts:
 - "We need unique descriptions for 20k products. Plan the pipeline."
 - "We're moving to a new domain and new URLs. How do we not lose traffic?"
 - "PageSpeed shows mobile LCP 4.1 s and INP 350 ms. What should we fix first?"
+- "Organic traffic dropped 30% last month. Here's our Search Console export — what happened?"
+- "Should we block GPTBot? We still want to show up in ChatGPT answers."
 
 ## Install
 
@@ -122,14 +131,23 @@ skills/seo-playbook/
     ai-content-at-scale.md
     safe-rollout.md
     performance.md
+    search-console-data.md
+    ai-search.md
   assets/
     content-style-contract.md
+    audit-report-template.md
+evals/
+  evals.json                # scenarios the skill must pass (kept outside the skill folder)
 ```
 
 `SKILL.md` stays short; Claude opens a reference file only when the task needs it.
 
 ## Changelog
 
+- **2.2.0** — Search Console data analysis (`references/search-console-data.md`), AI search
+  (`references/ai-search.md`), audit report template, evals; fixed outdated facts: FAQ rich results
+  are gone for all sites since May 7, 2026; AI search bots vs training bots in robots.txt; Search
+  generative AI setting and Bing AI Performance. Free tools only.
 - **2.1.0** — PageSpeed and Core Web Vitals audit: `references/performance.md` (PSI/CrUX API,
   LCP subparts, INP phases, CLS causes, third-party scripts, finding → fix table, recommendations
   report format); speed items in every site-type checklist.
@@ -143,7 +161,8 @@ skills/seo-playbook/
 2. Bump `version` in **both** `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` —
    installed copies only update when the version changes. The README badge reads it from
    `plugin.json` on `main`; add a line to the Changelog.
-3. Run `claude plugin validate .` before pushing.
+3. Run `claude plugin validate .` before pushing. For content changes, run the scenarios in
+   `evals/evals.json` (outside the skill folder, so agents using the skill never read the expected answers); add one for every new incident or outdated fact.
 4. Never commit client data: client or agency names, document links, server addresses, keys,
    personal data.
 

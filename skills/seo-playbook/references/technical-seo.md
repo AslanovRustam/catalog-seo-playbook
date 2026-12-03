@@ -227,8 +227,10 @@ URL leak into production canonicals, sitemaps or hreflang.
 - Strip the trailing slash from `SITE_URL` — otherwise `//sitemap.xml` and `//path` in canonicals.
 - Don't block images used by the image sitemap and `og:image`, nor CSS/JS needed to render.
 - Close CMS media *list* endpoints (e.g. `/api/media?limit=0`) to guests: dumping 90k records crashed the
-  process on memory. Media *files* stay public. Don't block AI crawlers (GPTBot, ClaudeBot, PerplexityBot)
-  unless that is a business decision.
+  process on memory. Media *files* stay public. AI bots: **search** bots (OAI-SearchBot,
+  Claude-SearchBot, PerplexityBot) stay allowed — blocking them removes the site from those assistants'
+  answers. **Training** bots (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) are the
+  owner's licensing decision; don't change their rules silently. Matrix and effects: `ai-search.md`.
 
 ## 9. Sitemap
 
@@ -262,8 +264,9 @@ export function getSitemapData(): Promise<SitemapData> {
 
 - **Organization + WebSite** on the home page in one `@graph` with shared `@id`s (logo, `sameAs` social
   profiles, contact). **BreadcrumbList** on every inner page with breadcrumbs.
-- **FAQPage** may accompany real FAQ blocks, but FAQ rich results are shown only for authoritative
-  government/health sites since Aug 2023 — do not expect snippets. HowTo rich results are gone.
+- **FAQ and HowTo rich results are gone** (FAQ for every site since May 7, 2026). `FAQPage` markup on a
+  real FAQ block is optional and earns no SERP feature; no special markup is needed for AI features
+  (`ai-search.md`).
 - Type-specific markup (Article, LocalBusiness, SoftwareApplication…): `site-types.md`. Catalogs/e-commerce
   (Product/AggregateOffer): see `catalog-and-ecommerce.md`.
 - Mark up only what is visible; absolute URLs for `image`, `url`, `logo`. No `aggregateRating`/`Review`
@@ -400,7 +403,13 @@ LCP subparts, INP, CLS, third-party scripts, report format): `performance.md`.
   "Request indexing" only for a handful of URLs.
 - Pages report reasons ("Duplicate, Google chose different canonical", "Crawled – currently not indexed",
   "Soft 404", "Page with redirect", "Blocked by robots.txt") each map to a section above.
-- **Bing Webmaster Tools:** import from Search Console, submit the same sitemap; Bing feeds several AI assistants.
+- **Search generative AI** (Search Console → Settings): include/exclude the site from AI Overviews, AI Mode
+  and Discover generative features. The only Search-side opt-out besides `nosnippet`/`noindex`;
+  Google-Extended does not affect Search. Leave on "include" unless the owner decides otherwise.
+- **Performance data:** the Performance report and its analysis recipes (striking distance, CTR gaps,
+  cannibalization, decay, traffic drops) — `search-console-data.md`.
+- **Bing Webmaster Tools:** import from Search Console, submit the same sitemap. Bing grounds Copilot and
+  other assistants; its **AI Performance** report (preview since Feb 2026) shows citations and cited pages.
 - **IndexNow (optional):** push changed URLs to Bing, Yandex and other participants (Google does not use
   it). Key file at the site root; send URLs on publish/update, not the whole site every deploy.
 
@@ -411,7 +420,8 @@ LCP subparts, INP, CLS, third-party scripts, report format): `performance.md`.
 2. Domain in the reverse proxy/PaaS (Traefik, Dokploy, Coolify…) + TLS; verify with curl, not `nslookup`.
 3. Canonical host redirects (section 1) at the proxy: `http`, www/non-www, trailing slash → one 301.
 4. `SITE_URL` = production https domain → redeploy (canonical, hreflang, sitemap, OG, JSON-LD depend on it).
-5. `CANONICAL_HOST` = the domain — noindex lifts on production, staging stays closed; AI bots not blocked.
+5. `CANONICAL_HOST` = the domain — noindex lifts on production, staging stays closed; AI search bots allowed,
+   training bots as the owner decided.
 6. Search Console + Bing Webmaster Tools: property, sitemap index, URL Inspection of a few page types.
 7. Migrating from an old site: 301 map live and tested before DNS switches (section 3). A staging domain
    that was never indexed needs no redirect map and no Change of Address — only this checklist.
@@ -432,6 +442,11 @@ LCP subparts, INP, CLS, third-party scripts, report format): `performance.md`.
   correct encoding, unknown sitemap file → 404.
 - Pages that read query parameters render different HTML for different parameters (cache-key check).
 - A deploy is finished when a new header/Title shows on a specific URL; earlier probes may hit the old container.
+- **Partial checks are disclosed:** a crawl stopped at N pages makes site-wide counts lower bounds — say
+  so in the report (coverage table of `../assets/audit-report-template.md`).
+- **Rendered vs raw:** JSON-LD or text missing from curl may still be injected by JS/GTM — confirm with the
+  Rich Results Test or the rendered DOM before reporting it missing (and note that Bing and AI bots may not
+  render JS).
 - Rich Results Test on each JSON-LD template; PageSpeed Insights on the live URL for key templates,
   mobile and desktop, field data first (`performance.md` §2).
 - **Guard tests:** metadata templates against the agency's or spec's examples, `</script>` escaping in
