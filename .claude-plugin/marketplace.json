@@ -10,8 +10,8 @@
     {
       "name": "seo-playbook",
       "source": "./",
-      "description": "Practical SEO playbook for any website: technical SEO, site-type checklists, agency audits, LLM content at scale, safe rollout.",
-      "version": "2.1.0",
+      "description": "Practical SEO playbook for any website: technical SEO, Core Web Vitals, Search Console data, AI search, site-type checklists, audit reports, LLM content at scale, safe rollout. Free tools only.",
+      "version": "2.2.0",
       "category": "seo",
       "keywords": ["seo", "technical-seo", "landing-page", "e-commerce", "nextjs"]
     }

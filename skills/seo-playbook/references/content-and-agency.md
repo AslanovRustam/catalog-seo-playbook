@@ -101,8 +101,10 @@ A brief per page usually has: intro, H2s, FAQ questions, length, anchors (intern
 - **Storage:** texts as Markdown in the repo (`content/texts/{locale}/<slug>.md`) → a build script
   → JSON consumed by the pages. On listings, render the text only on page one without filters.
 - **FAQ:** `<details>` with the answers in the HTML (crawlable, expands on Ctrl+F, works without
-  JS) + `FAQPage` JSON-LD. Google shows FAQ rich results only for authoritative government and
-  health sites since 2023 — the benefit is mainly for AI search and answer engines.
+  JS). FAQ rich results no longer appear in Google Search for any site (since May 7, 2026);
+  `FAQPage` JSON-LD is optional and earns no SERP feature. Google states no special markup is
+  needed for AI features; Bing recommends FAQ sections as *content*. The value is the visible
+  answers, not the markup.
 - Anchors from the brief → links; anchors to empty or hidden pages → plain text, no link.
 - **Writing many texts with subagents:** one agent per page group, a shared `INSTRUCTIONS.md` + a
   plan per page, and a script checking each page against the brief. ~15 min for 65 texts.
