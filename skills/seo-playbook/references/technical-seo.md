@@ -371,7 +371,8 @@ Fix: separate route groups per type, e.g. `(listing)/[section]` and `(detail)/[s
 
 **Core Web Vitals** ("good" at the 75th percentile of real visits, mobile and desktop separately):
 LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1. Field data comes from CrUX (PageSpeed Insights, Search Console);
-Lighthouse is lab data — for debugging, not what ranking uses.
+Lighthouse is lab data — for debugging, not what ranking uses. Full audit procedure (PSI/CrUX API,
+LCP subparts, INP, CLS, third-party scripts, report format): `performance.md`.
 
 - Convert images to WebP/AVIF on upload (e.g. WebP quality 80) + one-off conversion of old files (−66…−77%
   on one site). Keep originals a week: cached pages still reference them. Skip on-the-fly optimization on the
@@ -431,7 +432,8 @@ Lighthouse is lab data — for debugging, not what ranking uses.
   correct encoding, unknown sitemap file → 404.
 - Pages that read query parameters render different HTML for different parameters (cache-key check).
 - A deploy is finished when a new header/Title shows on a specific URL; earlier probes may hit the old container.
-- Rich Results Test on each JSON-LD template; PageSpeed Insights on the live URL for key templates.
+- Rich Results Test on each JSON-LD template; PageSpeed Insights on the live URL for key templates,
+  mobile and desktop, field data first (`performance.md` §2).
 - **Guard tests:** metadata templates against the agency's or spec's examples, `</script>` escaping in
   JSON-LD, sitemap (all locales, no priority, %-encoding, 404 for an unknown file), the current pagination
   page is not a link, staging host returns `Disallow: /`. Before pushing, run ALL CI test suites (unit +

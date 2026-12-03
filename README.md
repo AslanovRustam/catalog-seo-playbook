@@ -20,6 +20,7 @@ Claude loads the skill automatically when a task is about SEO. You can also call
 | **Catalogs and e-commerce** | Measuring catalog data before SEO work, product page titles and names, Product/Offer markup, prices, facets/sorting/pagination, listing caching, duplicate products, brands, categories, specs, guard metrics |
 | **Agencies and content** | Reading private Google Docs/Sheets, verifying an audit item by item, settling typical disagreements, importing a meta-tag sheet into code, writing page texts from a brief (with subagents) and checking them by script, honest wording |
 | **LLM content at scale** | When generated content is safe and when it is spam, a DB-driven queue, a style contract, validators (sales phrases, invented facts, language quality, dictionary gate), model choice and cost, review, nightly runs |
+| **Speed (PageSpeed / Core Web Vitals)** | Getting field and lab data (PSI API, CrUX API, Search Console, Lighthouse, RUM with `web-vitals`), triage by template, LCP subparts, INP phases, CLS causes, third-party scripts and bundle size, a Lighthouse finding → fix table, and a ranked recommendations report with evidence per fix |
 | **Safe rollout** | Order for bulk changes, migrations and redesigns (jobs off → backup → deploy → dry-run → apply → verify → jobs on), post-rollout checks, environment pitfalls |
 | **Template** | A style contract for generated texts, to fill in per project |
 
@@ -31,6 +32,7 @@ Example prompts:
 - "The SEO agency sent an audit — go through it and check every item against the site."
 - "We need unique descriptions for 20k products. Plan the pipeline."
 - "We're moving to a new domain and new URLs. How do we not lose traffic?"
+- "PageSpeed shows mobile LCP 4.1 s and INP 350 ms. What should we fix first?"
 
 ## Install
 
@@ -113,6 +115,7 @@ skills/seo-playbook/
     content-and-agency.md
     ai-content-at-scale.md
     safe-rollout.md
+    performance.md
   assets/
     content-style-contract.md
 ```

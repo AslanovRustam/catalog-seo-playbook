@@ -1,6 +1,6 @@
 ---
 name: seo-playbook
-description: Use when working on SEO for any website — landing page, corporate or services site, local business, blog, SaaS, catalog, e-commerce or marketplace — including technical SEO (canonical, hreflang, robots, sitemap, structured data/JSON-LD, 404 and soft-404, redirects, rendering, Core Web Vitals), closing a staging domain or launching on the production domain, migrations and redesigns, receiving an SEO audit, brief or meta-tag sheet from an agency, writing page texts, generating content with an LLM at scale, or SEO problems caused by catalog data (duplicate product pages, wrong prices in titles). Strongest on Next.js App Router; rules are framework-agnostic.
+description: Use when working on SEO for any website — landing page, corporate or services site, local business, blog, SaaS, catalog, e-commerce or marketplace — including technical SEO (canonical, hreflang, robots, sitemap, structured data/JSON-LD, 404 and soft-404, redirects, rendering, Core Web Vitals, PageSpeed Insights or Lighthouse results and speed recommendations), closing a staging domain or launching on the production domain, migrations and redesigns, receiving an SEO audit, brief or meta-tag sheet from an agency, writing page texts, generating content with an LLM at scale, or SEO problems caused by catalog data (duplicate product pages, wrong prices in titles). Strongest on Next.js App Router; rules are framework-agnostic.
 ---
 
 # SEO playbook
@@ -46,6 +46,9 @@ apply to any stack.
 7. **Many pages need unique text** → [references/ai-content-at-scale.md](references/ai-content-at-scale.md)
    and the template [assets/content-style-contract.md](assets/content-style-contract.md).
 8. **Any bulk change, migration or redesign** → [references/safe-rollout.md](references/safe-rollout.md).
+9. **Speed: PageSpeed/Lighthouse/Core Web Vitals audit or recommendations** →
+   [references/performance.md](references/performance.md): field data per template first, then
+   the failing metric's subparts, then a ranked fix list with evidence.
 
 ## Default decisions
 
@@ -87,6 +90,8 @@ in [references/catalog-and-ecommerce.md](references/catalog-and-ecommerce.md).
 - You fix data with a one-off script, but the import/CMS flow that produced it is unchanged.
 - You deploy or `git pull` where a scheduled job runs from, without turning the job off.
 - You trust an agent's or a tool's progress report without checking the data.
+- You report a Lighthouse score as the speed result, or give speed tips without field data and a
+  measured cause for each.
 
 ## References
 
@@ -98,6 +103,7 @@ in [references/catalog-and-ecommerce.md](references/catalog-and-ecommerce.md).
 | [references/content-and-agency.md](references/content-and-agency.md) | An SEO audit, brief or meta sheet: reading private docs, verifying claims, typical disagreements, meta tags from a sheet, page texts from a brief, honest wording |
 | [references/ai-content-at-scale.md](references/ai-content-at-scale.md) | Generating many unique texts with an LLM: when it's safe, queue, style contract, validators, models and cost, review, nightly runs |
 | [references/safe-rollout.md](references/safe-rollout.md) | Bulk changes, migrations, redesigns: order, checks, environment pitfalls |
+| [references/performance.md](references/performance.md) | PageSpeed Insights / CrUX / Lighthouse audit: getting field and lab data, LCP subparts, INP phases, CLS causes, third-party JS, finding → fix table, recommendations report format |
 | [assets/content-style-contract.md](assets/content-style-contract.md) | Template of a style contract for generated texts |
 
 ## Common mistakes (all seen in production)

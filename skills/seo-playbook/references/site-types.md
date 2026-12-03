@@ -3,7 +3,7 @@
 Per site type — landing, services, local business, blog, SaaS, catalog — which pages exist,
 which are indexed, which markup is worth adding and which mistakes are typical. Mechanics shared
 by all types (canonical, hreflang, robots, sitemap, JSON-LD escaping, 404, speed) live in
-[technical-seo.md](technical-seo.md); this file says *what* to apply per type, not *how*.
+[technical-seo.md](technical-seo.md) and [performance.md](performance.md); this file says *what* to apply per type, not *how*.
 
 ## Contents
 1. Identify the site type
@@ -23,7 +23,7 @@ catalog). Apply every matching section; on conflict, the stricter indexing rule 
 
 | Signals | Type | Also read |
 |---|---|---|
-| One URL, sections reached by anchors, one CTA/form, mostly paid traffic | Landing (§2) | [technical-seo.md](technical-seo.md) (meta, speed) |
+| One URL, sections reached by anchors, one CTA/form, mostly paid traffic | Landing (§2) | [technical-seo.md](technical-seo.md) (meta), [performance.md](performance.md) |
 | "Services", "About", "Cases", "Contacts", lead forms, B2B | Corporate (§3) | [content-and-agency.md](content-and-agency.md) |
 | Physical address or service area, phone, opening hours, map | Local business (§4) | §3 |
 | Dated posts, authors, categories/tags, RSS | Blog / media (§5) | [ai-content-at-scale.md](ai-content-at-scale.md) if texts are generated |
@@ -141,6 +141,8 @@ from the owner's description: "just a landing page" often has 40 indexed service
 - [ ] About, Team, Contacts, Cases exist and name real people and results
 - [ ] Organization JSON-LD (logo, sameAs, one `@id`), BreadcrumbList; no self-serving reviews
 - [ ] Internal links service ↔ case ↔ industry ↔ blog; thank-you and campaign pages noindex
+- [ ] Field CWV good on home and service template (mobile); no hero slider/video as LCP, chat
+      widget behind a facade ([performance.md](performance.md))
 
 ## 4. Local business
 
@@ -182,6 +184,8 @@ from the owner's description: "just a landing page" often has 40 indexed service
 - [ ] One page per real location: unique content, address and hours as text, subtype markup
 - [ ] No city doorway pages; service-area pages only with real local substance
 - [ ] No self-serving or copied review markup; no review gating
+- [ ] Map embed and review widgets lazy or static with a link (they dominate mobile LCP/INP on
+      location pages); reserved space against CLS ([performance.md](performance.md) §6–7)
 
 ## 5. Blog / media / content site
 
@@ -226,6 +230,8 @@ from the owner's description: "just a landing page" often has 40 indexed service
 - [ ] Every article links to relevant money/hub pages
 - [ ] `dateModified` changes only on real edits
 - [ ] Comment links `ugc nofollow`, spam moderated, sponsored content labelled
+- [ ] Article template passes CWV on mobile: in-content images with `sizes`, ad and embed slots
+      reserved (CLS), video embeds as facades ([performance.md](performance.md))
 
 ## 6. SaaS / product site
 
@@ -270,6 +276,8 @@ from the owner's description: "just a landing page" often has 40 indexed service
 - [ ] Docs/changelog location decided; old doc versions canonical to current
 - [ ] SoftwareApplication markup; ratings only from real users
 - [ ] Comparison pages factual, dated and sourced
+- [ ] Marketing pages ship no app bundle; chat/analytics/A-B tags load after interaction or idle,
+      no anti-flicker snippet ([performance.md](performance.md) §7)
 
 ## 7. Catalog / e-commerce / marketplace / aggregator
 
@@ -292,6 +300,9 @@ scale. Full treatment: [catalog-and-ecommerce.md](catalog-and-ecommerce.md).
 - [ ] Empty categories return 404 and are out of the sitemap
 - [ ] Product/Offer markup matches the visible price and availability
 - [ ] URL scheme, slugs and tree fixed before the site opens for indexing
+- [ ] Listing and card templates pass CWV on mobile: first row of thumbnails eager and sized,
+      the rest lazy; filter UI doesn't block input (INP); gallery and offers below the fold
+      loaded on demand ([performance.md](performance.md))
 
 ## 8. Multilingual and multi-regional (any type)
 
