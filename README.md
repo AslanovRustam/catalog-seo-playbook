@@ -1,5 +1,7 @@
 # seo-playbook — Claude Code plugin
 
+[![Latest version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FAslanovRustam%2Fseo-playbook%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=latest%20version&color=blue)](#changelog)
+
 A Claude Code skill that makes Claude work on SEO the way an experienced technical SEO + developer
 would: with concrete defaults, checklists, verification commands and the mistakes to avoid.
 It works for any kind of website — a landing page, a corporate or services site, a local
@@ -100,6 +102,10 @@ The skill is written in English; requests in any language work.
 
 Then `/plugin` → update `seo-playbook`, or `claude plugin update seo-playbook@AslanovRustam`.
 
+**Is my copy up to date?** Compare the installed version (`claude plugin list`, or `/plugin` →
+Installed) with the **latest version** badge at the top of this page. If it is lower, run the
+update above and start a new session.
+
 ## Layout
 
 ```
@@ -122,12 +128,21 @@ skills/seo-playbook/
 
 `SKILL.md` stays short; Claude opens a reference file only when the task needs it.
 
+## Changelog
+
+- **2.1.0** — PageSpeed and Core Web Vitals audit: `references/performance.md` (PSI/CrUX API,
+  LCP subparts, INP phases, CLS causes, third-party scripts, finding → fix table, recommendations
+  report format); speed items in every site-type checklist.
+- **2.0.1** — author and marketplace name.
+- **2.0.0** — universal SEO skill for any website type.
+
 ## Contributing
 
 1. Edit files under `skills/seo-playbook/`. Keep `SKILL.md` short; details go into `references/`.
    Write lessons as rules with the measured consequence ("X caused Y; do Z"), not as stories.
 2. Bump `version` in **both** `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` —
-   installed copies only update when the version changes.
+   installed copies only update when the version changes. The README badge reads it from
+   `plugin.json` on `main`; add a line to the Changelog.
 3. Run `claude plugin validate .` before pushing.
 4. Never commit client data: client or agency names, document links, server addresses, keys,
    personal data.
